@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Twenty-eight mathematical statements formalized in Lean 4},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}Preprint \enspace / \enspace 12 December 2026}}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\res}[2]{\par\medskip\noindent\textbf{\color{ink}#2.}\quad\href{https://lefttosolve.com/p/mo-#1}{\small\textsf{MO #1}}\par\nobreak}
+\newcommand{\topic}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Twenty-eight mathematical statements\\[4pt]formalized in Lean 4\par}
+\vspace{5pt}
+{\large ProofFrontier}\hfill\href{https://github.com/yug-space/ProofFrontier}{Companion proof file}\par
+\smallskip
+\textbf{Abstract.} We give short arguments and machine-checked proofs for 28 statements from the Left to Solve collection. These include a characterization of the minimizers of interval discrepancy for balanced binary words, an inverse-positivity argument for matrices and a family of probability laws separating two error criteria. Each linked identifier specifies a formal statement. Some are special cases of broader MathOverflow questions. We make no claim to resolve those broader questions or to establish priority.
+
+\topic{1. Discrepancy and cancellation}
+\res{186227}{Balanced words}
+Let $p>0$ be even and let $f_1,\dots,f_p$ be bits with sum $p/2$. Define
+\[
+ G(f)=\sum_{1\le i<j\le p}
+ \left|\frac{f_i+\cdots+f_j}{j-i+1}-\frac12\right|.
+\]
+Exactly the two alternating words minimize $G$. Indeed, on an interval of length $s$ with $t$ ones the cost is $|2t-s|/(2s)$. If $s$ is even the lower bound is zero. If $s$ is odd the lower bound is $1/(2s)$. Alternation attains every bound at once. A minimizing word must therefore attain every individual bound. In particular each pair of neighbors contains exactly one 1, forcing alternation from the first bit onward.
+
+\res{103196}{A common multiplier over the binary field}
+For $N\ge6$ put $f=X^N+\sum_{i=0}^3 X^i$ and $g=X^N+\sum_{i=0}^4 X^i$ in $\mathbb F_2[X]$. Their support sizes sum to eleven. Multiplication by the nonzero polynomial $X+1$ turns the two short sums into $X^4+1$ and $X^5+1$. Each product now has at most four terms. The combined support size drops strictly.
+
+\res{138287}{A two-vertex walk}
+For vertices with real weights $a,b$, three visits with consecutive vertices distinct must alternate. Hence the total is at most $\max(2a+b,a+2b)$, and one of the two orders attains it.
+
+\newpage
+\topic{2. Matrices, signs and finite configurations}
+\res{141970}{An inverse-positive matrix}
+Let $A$ be a real symmetric square matrix with nonpositive off-diagonal entries and column sums one. Its row sums are also one. If $Ax\ge0$ and $x_k$ is a smallest coordinate, then
+\[
+ 0\le (Ax)_k=x_k+\sum_{j\ne k}A_{kj}(x_j-x_k)\le x_k.
+\]
+Thus $x\ge0$. For $Ax=0$ apply the argument also to $-x$ to obtain $x=0$. This proves invertibility. Applying the implication to the solutions of $Ax=e_i$ proves that the inverse is entrywise nonnegative. In dimension zero the conclusion holds directly.
+
+\res{275343}{Even column sums}
+An integer matrix of positive order with all column sums even cannot have determinant $1$ or $-1$. Otherwise its inverse would be integral. The all-ones row times the matrix is even, so multiplying back by the inverse would make that row even as well.
+
+\res{224341}{A quadratic form on four sign pairs}
+For $x,y\in\{-1,1\}$ the form $ax^2+2bxy-ay^2$ reduces to $2bxy$. If $b=0$, all four values are nonnegative. For $b\ne0$ exactly two are nonnegative.
+
+\res{194961}{A coordinate fiber}
+Exactly two maps $\{0,1\}\to\mathbb Z/2\mathbb Z$ have first coordinate zero. The second coordinate is unrestricted.
+
+\res{162476}{Twelve distinct line sums}
+Use the two slices
+\[
+ \begin{pmatrix}0&4\\0&6\end{pmatrix}
+ \qquad\text{and}\qquad
+ \begin{pmatrix}1&4\\2&5\end{pmatrix}.
+\]
+The row sums are $4,6,5,7$, the column sums $0,10,3,9$, and the sums across slices $1,8,2,11$. These are precisely the integers from zero through eleven, each once.
+
+\res{316613}{An exact counting inequality}
+For real $m\ge1$ write $U=m^3+3m^2(m-1)/2$ and $V=(3m)(3m-1)(3m-2)/6$. Expansion gives $9U-5V=m(9m-5)\ge0$.
+
+\newpage
+\topic{3. Arithmetic and algebra}
+\res{139793}{Twisted conjugacy}
+Let $\sigma$ be a group automorphism satisfying $\sigma^2=1$. Put $b=u^{-1}a\sigma(u)$. Applying $\sigma$ gives $\sigma(b)=\sigma(u)^{-1}\sigma(a)u$, so $b\sigma(b)=u^{-1}a\sigma(a)u$.
+
+\res{172405}{A triple product}
+For a subset $A$ of a group, $A\subseteq AA^{-1}A$. Indeed, $x=xx^{-1}x$ for each $x\in A$.
+
+\res{262054}{A reciprocal polynomial identity}
+For rational $a,b,c,t$, with $t\ne0$, set $s=t+t^{-1}$. Pairing terms with opposite powers and using $t^2+t^{-2}=s^2-2$ gives
+\[
+ (a+bt+ct^2)(a+bt^{-1}+ct^{-2})
+ = a^2+b^2+c^2-2ac+b(a+c)s+acs^2.
+\]
+
+\res{320464}{Integer roots of an irreducible polynomial}
+An irreducible $p\in\mathbb Z[X]$ has at most one integer root in any finite interval. For a root $a$, the factor $X-a$ is a nonunit. Its complementary factor must therefore be a unit. The polynomial is associated to $X-a$ and has no other root.
+
+\res{321862}{Forty prime values}
+For $1\le n\le40$ the integers $n^2-n+41$ are distinct primes. Consecutive differences are $2n>0$. Primality is a finite check. All values are at most $1601$, so testing divisibility by primes up to $40$ suffices. The Lean proof verifies the finite range directly.
+
+\res{336955}{Divisor count}
+For a prime $p$ the divisors of $p^k$ are precisely $1,p,\ldots,p^k$, giving $k+1$ divisors, including the case $k=0$.
+
+\res{187699}{Partitions of a prime into divisors}
+Only $1$ and $p$ divide a prime $p$. For nonnegative integers $a,b$ with $a+pb=p$, either $b=0$ and $a=p$, or $b=1$ and $a=0$. Both choices work.
+
+\res{266008}{A finite Euler product}
+Suppose $S$ consists of primes and $0\le f(p)<1$ on $S$. Since $f(p)/p\le f(p)$, each positive factor $(1-f(p)/p)^{-1}$ is at most $(1-f(p))^{-1}$. Any upper bound on the latter product transfers to the former.
+
+\newpage
+\topic{4. Probability and statistical constructions}
+\res{111562}{A fixed error radius and varying Fisher information}
+Let $-1/4<\theta<1/4$. The supremum of $|\theta|$ over this interval subject to $|\theta|\le2$ is $1/4$. The supremum follows by taking positive parameters arbitrarily close to the endpoint. For each $1/4<a<1$ put masses
+\[
+ p_{-1}(\theta)=\frac{a-\theta}{2},\qquad
+ p_0(\theta)=1-a,\qquad p_1(\theta)=\frac{a+\theta}{2}
+\]
+on $-1,0,1$. They are positive and differentiable, sum to one and have mean $\theta$. All three outcomes lie within distance two of the parameter. At zero,
+\[
+ \sum_i\frac{p_i'(0)^2}{p_i(0)}=\frac{1/4}{a/2}+\frac{1/4}{a/2}=\frac1a.
+\]
+Thus the reciprocal information ranges over the whole interval $(1/4,1)$ under the same constraints.
+
+\res{22532}{An unbounded change after pooling}
+Consider two groups, three cells per group, two subjects per cell and six time points. For a time-weight vector $w$, average the weighted observations over subjects in each cell. Write $d_j$ for the difference between the two groups in cell $j$. The specified statistic is $(\sum d_j)^2/\sum_j(2/n_j)$ with cell sizes $n_j=2$. Pool the first two cells by averaging, using sizes four and two afterward.
+
+For any real $B$, choose $t=|B|+1$. Give the first group zero data. In the second group give each subject the respective initial values $12t,12t,-12t$ and zeros at later times. The change from the original statistic to the pooled statistic, measured as original minus pooled, is $48t^2w_0^2$. It exceeds $B$ both for the average $w_0=1/6$ and for the unit contrast $(1,-1,0,0,0,0)/\sqrt2$.
+
+\res{126549}{An interval probability bound}
+If $0\le X\le Y\le\beta X$ almost surely with $\beta>1$ and $a,\varepsilon>0$, then $Y\in[a,a(1+\varepsilon)]$ implies $X\in[a/\beta,a(1+\varepsilon)]$ outside a null set. Taking probabilities proves the corresponding inequality for the integrals of their densities.
+
+\res{322767}{An infinitely-often event}
+For independent measurable events of probabilities $(n+1)^{-p}$, $n\ge0$, $p>0$, the probability of infinitely many occurrences is one if $p\le1$ and zero otherwise. Apply the two Borel--Cantelli lemmas and the convergence criterion for the $p$-series.
+
+\newpage
+\topic{5. Analysis, graphs and finite search}
+\res{250339}{A rapidly converging series}
+For $a,b>1$, the positive series $\sum_{i\ge0}a^i b^{-2^i}$ converges. The ratio of consecutive terms is $ab^{-2^i}$, which tends to zero.
+
+\res{254572}{Smooth functions invisible to finite samples}
+Let $S\subset\R^n$ be finite, $z\notin S$, and fix a function $H$, a real bound $B$ and a derivative order $m$. Choose a smooth bump supported away from $S$ with value one at $z$. Multiply it by $H(z)+|B|+1$. The result vanishes near every sample, together with its derivatives through order $m$, yet $|f(z)-H(z)|>B$.
+
+\res{134290}{A cubic joining condition}
+Put $a=(9-\sqrt{89})/4$ and $p(x)=1+(x-1)(x-2)(1/2+a(x-3))$. Then $p(1)=p(2)=1$ and $p(3)=2=p(3-p(2))+p(3-p(1))$. Differentiation gives the matching condition
+\[
+ p'(3)=p'(3-p(2))(1-p'(2))+p'(3-p(1))(1-p'(1))
+\]
+by $2a^2-9a-1=0$. For $x\le3$ the last linear factor is positive. On $[1,2]$ it is at most one and $(x-1)(x-2)\ge-1/4$. Elsewhere the product of the first two factors is nonnegative. Thus $p(x)>0$ throughout $x\le3$.
+
+\res{263535}{Cubic graphs}
+In a finite simple graph with all degrees three, $3|V|=2|E|$. The order is even.
+
+\res{184230}{Connected compactifications}
+The geometric realization of a connected locally finite graph has constant continuous maps to a discrete two-point space. Each such map is constant on an edge and hence along every walk, with agreement on vertices. The realization is connected. A dense embedding into a compact Hausdorff space has connected image and connected closure, which is the whole space.
+
+\res{242487}{An enumeration dichotomy}
+For a Boolean predicate $R$ on $\N^2$, put $S=\{i:\exists w, R(i,w)\}$. If finite it has a list without repetitions. Otherwise its increasing enumeration $f$ is injective onto $S$, and the Boolean test for $f(m)=i$ can ignore an extra witness variable. This is an existence statement with no computability requirement.
+
+\res{337619}{Allocation search}
+Assign disjoint nonempty sets of target nodes to source nodes, requiring each assigned capacity sum to exceed its demand. Each source edge requires a nonempty subset of target edges crossing its assigned sets with total capacity strictly above the link demand. Since link capacities are nonnegative, taking all crossing edges preserves feasibility. Searching any complete list of assignments with this test succeeds exactly when a feasible allocation exists.
+\end{document}

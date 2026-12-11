@@ -1,3 +1,5 @@
+Upstream notice from Left to Solve
+
 Left to Solve (https://lefttosolve.com)
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 
@@ -26,9 +28,8 @@ opening an issue.
 
 ProofFrontier modifications and additions
 -----------------------------------------
-The proof bodies in LeftToSolveTen and Frontier replace placeholders from
-lefttosolve2/open-math-agents. The source manifests retain authors, URLs,
-and statement hashes. Third-party credits in the archive remain in their
-own directories. The Classics target declarations are from the Formal
-Conjectures Authors, via Left to Solve. The Lean skill from
-https://github.com/cameronfreer/lean4-skills carries its own MIT license.
+Proofs.lean combines 28 declarations and their definitions from
+https://github.com/lefttosolve2/open-math-agents with proof bodies
+developed in this project. Source links, question authors, and available
+formalization credits appear above each section. Layout, helper names,
+some annotations and tactics have been adjusted for a single Lean module.
