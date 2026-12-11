@@ -1,0 +1,94 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "kernel_replay": "replaying TenChecked",
+  "targets": {
+    "OMA.S_mo_103196.main": {
+      "proof_file_sha256": "bff2b57258fc9c835a9523593ad07c66a7a12fec43b016f2c0865e20f6791600",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_126549.main": {
+      "proof_file_sha256": "95c3ce4293ee4fdf8abbd56abfe35ef6abe95d50639cbb437ac0c6eeae58d72e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_134290.main": {
+      "proof_file_sha256": "7bea98e293ddb5712f3994c452e8a0c709485f7484d8176861808603dd358d07",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_138287.main": {
+      "proof_file_sha256": "ff342aeb1829bc501cde45c2f7a37285346d4a243345cc5e91f2fed984a8693a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_141970.main": {
+      "proof_file_sha256": "a04f5c9155649713d048ad891cd37f2082ed88074ea9978c3c5045db186a71bc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_162476.main": {
+      "proof_file_sha256": "56ff5ee568d0543b0408466a8ce43af5ff9040499cc9eb0ee070fb5762d5f3b8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_172405.main": {
+      "proof_file_sha256": "3b51e5f3c8cabb97acafee75e2cbaffb14aea9d1a26db2dc2c3006d16cdd05a1",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "OMA.S_mo_184230.main": {
+      "proof_file_sha256": "52e9ae376da2a658c5ced4e806fe7eddd5d51010fbbf7d5681bfbc5604df7bdd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_186227.main": {
+      "proof_file_sha256": "df2df7234a6a7e276f0760502b4c71847c51b3053c610ca4f4834a8f7e368dc0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_187699.main": {
+      "proof_file_sha256": "d82f21c1f4c956a1692d4ae01499fd4fdf2348d2f8ac2a0410e7b6f260673009",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "supplement": {
+    "CubeLift.lift": {
+      "proof_file_sha256": "0c9f5fd4491af102d8fafe60e551caeac1e5fb879051317ee7d8b133d6798f98",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

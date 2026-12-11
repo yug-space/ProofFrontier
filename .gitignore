@@ -1,0 +1,9 @@
+.lake/
+.DS_Store
+__pycache__/
+.ruff_cache/
+*.pyc
+*.olean*
+*.ilean
+.venv/
+*.log

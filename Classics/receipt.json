@@ -1,0 +1,19 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "kernel_replay": "replaying ClassicLemmas",
+  "axiom_log": [
+    "'ProofFrontier.erdos203_box' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofFrontier.erdos686_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofFrontier.four_implies_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofFrontier.four_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofFrontier.six_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofFrontier.erdos203_diagonals' depends on axioms: [propext, Quot.sound]",
+    "'ProofFrontier.erdos773_interval' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "sha256": {
+    "Partial.lean": "9c236022748dabe4b5e92a6a10927c3374ef0a83376568ed2019d949ad9e6617",
+    "Six.lean": "2005c2bb94d9cfd7d639f0e6f7cd3a9097ba8ce1c910073d995c5a60d45d54b6",
+    "Diagonals.lean": "810812e2e61d7b716fae739710dcc5d898b229ed11d86b4feadada197858b9b9",
+    "Squares.lean": "6a6d49990c1db4f7f7a806a0e2cf9a942313de38ca8d89f9c4f8d25f051a7887"
+  }
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "mo-103196",
+    "url": "https://lefttosolve.com/p/mo-103196",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-103196.lean",
+    "sha256": "4161e34b1d6edd6a0b9054b574889a3a918f6079b9117fa77414e4571896f101",
+    "module": "OMAStatements.S_mo_103196",
+    "decl": "OMA.S_mo_103196.main",
+    "interface_sha256": "aea1a8e100089633dc9cec55cad2f1b4e670f4b52708305130e0a5b4dd591f45",
+    "original": "https://mathoverflow.net/questions/103196",
+    "question_authors": [
+      "Alexander Chervov"
+    ],
+    "formalization_notes": []
+  },
+  {
+    "id": "mo-126549",
+    "url": "https://lefttosolve.com/p/mo-126549",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-126549.lean",
+    "sha256": "dc2dd28c5a726f0a662b75007ee1e7811656f8e2a20729cdb609f61e66e5749d",
+    "module": "OMAStatements.S_mo_126549",
+    "decl": "OMA.S_mo_126549.main",
+    "interface_sha256": "3527a5009cef66e82a79fe6ee46a682100011eb95c1ecc42c5d56df5f3bb6d2f",
+    "original": "https://mathoverflow.net/questions/126549",
+    "question_authors": [
+      "Michael Brown"
+    ],
+    "formalization_notes": []
+  },
+  {
+    "id": "mo-134290",
+    "url": "https://lefttosolve.com/p/mo-134290",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-134290.lean",
+    "sha256": "00f2ad1e8abc7e2b74d6687c551ae5d8b366b0fda46e6b0331a3aaa060aea44e",
+    "module": "OMAStatements.S_mo_134290",
+    "decl": "OMA.S_mo_134290.main",
+    "interface_sha256": "cd8034fb3bf107bd4f6fb87b29fc42673f264d499f7b86cf09a47afdd0462ea2",
+    "original": "https://mathoverflow.net/questions/134290",
+    "question_authors": [
+      "Stefan Kohl"
+    ],
+    "formalization_notes": [
+      "Formalization: AI-generated with Claude Code (model claude-sonnet-5-5), submitted by @Genbox."
+    ]
+  },
+  {
+    "id": "mo-138287",
+    "url": "https://lefttosolve.com/p/mo-138287",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-138287.lean",
+    "sha256": "86c95d96e88e1eb14daa01050a39e8038f4fa7a9434e397b5e9cfc06d5d28bcc",
+    "module": "OMAStatements.S_mo_138287",
+    "decl": "OMA.S_mo_138287.main",
+    "interface_sha256": "c7ce1add2e93ecc482b79d490700c9bc47da380ffc56eae84b8e5061dbbecf1b",
+    "original": "https://mathoverflow.net/questions/138287",
+    "question_authors": [
+      "Mark Schmidt"
+    ],
+    "formalization_notes": [
+      "Formalization: AI-generated with Codex, submitted by @Genbox."
+    ]
+  },
+  {
+    "id": "mo-141970",
+    "url": "https://lefttosolve.com/p/mo-141970",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-141970.lean",
+    "sha256": "9cdc93849cc2402865e4fab4d78e77b5adfb88c5cf0b8efba95589761dfdf016",
+    "module": "OMAStatements.S_mo_141970",
+    "decl": "OMA.S_mo_141970.main",
+    "interface_sha256": "2d5c6c9f0f63eda7ff9a95f89bd9307e1ec8e2921f11bdcdd6f04298caa01fdd",
+    "original": "https://mathoverflow.net/questions/141970",
+    "question_authors": [
+      "Binzhou Xia"
+    ],
+    "formalization_notes": [
+      "Credit: @t1c1"
+    ]
+  },
+  {
+    "id": "mo-162476",
+    "url": "https://lefttosolve.com/p/mo-162476",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-162476.lean",
+    "sha256": "c66fd556d4f314f077eec21f25d2ef76492ea0474272bfd0e5ec4a72a9df345e",
+    "module": "OMAStatements.S_mo_162476",
+    "decl": "OMA.S_mo_162476.main",
+    "interface_sha256": "870248638982621596074c277eb38b587671de6228725f81b5c8d3b5848cbbf9",
+    "original": "https://mathoverflow.net/questions/162476",
+    "question_authors": [
+      "Peter Dukes"
+    ],
+    "formalization_notes": [
+      "Formalization: AI-generated with Claude Code (model claude-sonnet-5-5), submitted by @Genbox."
+    ]
+  },
+  {
+    "id": "mo-172405",
+    "url": "https://lefttosolve.com/p/mo-172405",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-172405.lean",
+    "sha256": "44b8ecfe8e4d08d1ada9226f6d558a0f64e83d9c11f2ff8685a71f47cf2122c4",
+    "module": "OMAStatements.S_mo_172405",
+    "decl": "OMA.S_mo_172405.main",
+    "interface_sha256": "1129399e0dc2f1852aa23dd88670820469a1be61dcbb777a1d03fa6bfbbf15eb",
+    "original": "https://mathoverflow.net/questions/172405",
+    "question_authors": [
+      "H. Khas"
+    ],
+    "formalization_notes": [
+      "Formalization: AI-generated with Codex, submitted by @Genbox."
+    ]
+  },
+  {
+    "id": "mo-184230",
+    "url": "https://lefttosolve.com/p/mo-184230",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-184230.lean",
+    "sha256": "3cede7793d24732471a32a97fa74d19650e92a245f8e979272d5b36390f4fbd0",
+    "module": "OMAStatements.S_mo_184230",
+    "decl": "OMA.S_mo_184230.main",
+    "interface_sha256": "47fdd48f2a4ffb547ab3bbb1c61b7ff9fa8a4b889fdcbffa3b739e2b5d488659",
+    "original": "https://mathoverflow.net/questions/184230",
+    "question_authors": [
+      "mojtaba"
+    ],
+    "formalization_notes": []
+  },
+  {
+    "id": "mo-186227",
+    "url": "https://lefttosolve.com/p/mo-186227",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-186227.lean",
+    "sha256": "4f6e10c2a96b8fb29099ae95308d53113f664a8f7cb222a5e6e3cb2fd3b5a5d9",
+    "module": "OMAStatements.S_mo_186227",
+    "decl": "OMA.S_mo_186227.main",
+    "interface_sha256": "dbc7d3a1fe9f34e6a378ddbc2c69bccbacdc166246517ee03b7d0a83ea34820b",
+    "original": "https://mathoverflow.net/questions/186227",
+    "question_authors": [
+      "Bob Spaghetti"
+    ],
+    "formalization_notes": [
+      "Credit: @t1c1"
+    ]
+  },
+  {
+    "id": "mo-187699",
+    "url": "https://lefttosolve.com/p/mo-187699",
+    "raw": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-187699.lean",
+    "sha256": "26094356b12fa386a73212645b13b0065f03a0fe641cbd5d5259033a1f79bb86",
+    "module": "OMAStatements.S_mo_187699",
+    "decl": "OMA.S_mo_187699.main",
+    "interface_sha256": "b553382e78ef4d98e00910bc630dad501a34647636f8411d87cbe999a306ec14",
+    "original": "https://mathoverflow.net/questions/187699",
+    "question_authors": [
+      "user62071"
+    ],
+    "formalization_notes": [
+      "Formalization: AI-generated with Codex, submitted by @Genbox."
+    ]
+  }
+]

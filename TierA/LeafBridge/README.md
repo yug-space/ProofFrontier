@@ -1,0 +1,96 @@
+# Erdős 23 density reduction and six-vertex experiment
+
+Lean proves the general Erdős 23 statement for all orders $5n$ given two inputs. The first is Theorem 1.2(b,c) of Balogh, Clemen and Lidický, which proves the density tails for sufficiently large graphs. The second is the open middle case for maximal triangle-free graphs at $n\ge5$ with $0.2486<2|E|/|V|^2<0.3197$ and the structural conditions in `Residual`. In particular, every independent set has fewer than $59n/20$ vertices and the graph has no homomorphism to Clebsch. The conclusion is the upstream proposition extracted at the official Left to Solve pin. The theorem from the literature remains an explicit Lean hypothesis. The third case of the external four-case reduction also implies the required middle case. [Density transfer](DensityTransfer.lean) · [Middle case](LeafBridge.lean) · [External reduction](https://github.com/adsor27/erdos23-lean4-reduction/tree/d203c576504f82e591b5cc19bc5def794064761e) · [Density theorem](https://arxiv.org/html/2103.14179v1#S1)
+
+The source uses $e/\binom{N}{2}$, while the search uses $2e/N^2$. The Lean transfer replaces each vertex by $t$ twins. In the sparse tail it adds one isolated vertex, so the sparse inequality still holds at equality in the second normalization. The isolated vertex preserves every cut loss. For sufficiently large $t$, the error in the deletion bound due to the extra vertex is smaller than one deletion in the original graph. The dense tail needs only the uniform blow-up. [Formal transfer](DensityTransfer.lean) · [Earlier written derivation](https://erdosproblems.ai/wiki/research/leads/triangle_free_density_tails)
+
+At $n\ge5$, start with a maximal triangle-free supergraph and classify its edge count. Inside the band the edge count lies strictly between $3n^2+2$ and $4n^2$. The bridge proves that a bad cut forces the independence, degree, neighbourhood, disjoint-block, pentagon and homomorphism conditions of the third case. An averaging identity proved in Lean shows that a uniform blow-up by $t$ scales the optimum by exactly $t^2$. The formal minimum counts both orientations of each edge. The proof relates it to the unordered count. A fivefold blow-up handles every smaller positive order, and an empty graph handles order zero. [Blow-up proof](Blowup.lean)
+
+## Transferring weight between two vertices
+
+For a nonedge, the original conjecture is equivalent to finding a single mixture of two cuts whose expected deletion costs meet the budget at both endpoint weightings. In a least-order counterexample each endpoint has a good cut. The necessary comparison between the two cuts' excesses and margins is formalized. An eight-vertex example rules out restricting the search to cuts that minimize an endpoint. The exact enumeration for three marked pentagons covers all choices of two exceptional vertex weights. [Reduction and replay](../Erdos23Search/IndependentPairTransfer.md) · [Eight-vertex Lean obstruction](EndpointMinimizerBarrier.lean) · [Three-pentagon enumeration](../Erdos23Search/TriplePentagonAdjacent.md)
+
+## Current all-order reduction
+
+It suffices to prove the bound for triangle-free graphs on $10k$ vertices that have a perfect matching. This equivalence is unconditional. The proof converts a distribution on edges into pairs of equal-weight vertices, then rounds the weights while preserving the pairs. [Perfect matching reduction](MatchedReduction.lean)
+
+With the published density tails as a hypothesis, `StarReset.general_iff` further restricts the weighted obstruction below. Normalize its total weight to one. Every vertex has weight less than $49/200$ and the endpoints of every edge have combined weight less than $3361/10000$. These restrictions apply to an extremal weighted witness chosen from a hypothetical counterexample.
+
+To see how the bounds arise, write $x$ for a vertex's weight, $d$ for its neighbors' total weight, $D$ for ordered edge density and $b$ for the minimum ordered deletion cost. A neighbor that shares the vertex's color in an optimal cut must have weighted degree at least $2x$, since flipping that neighbor cannot improve the cut. The stationary distribution on optimal cuts guarantees at least $x$ total weight of such neighbors. When $x\ge b$, every other neighbor has weighted degree at least $x+b$. Cutting off the neighborhood gives $D\ge b+4x^2+2(x+b)(d-x)$. The vertex bound follows using $D\le 0.3197$, $b>0.08$ and the degree bounds in [PeakAtoms](PeakAtoms.lean). [Stationary flow](StationaryCuts.lean)
+
+For adjacent vertices of weights $x,y$ and degrees $d_i,d_j$, separate the two neighborhoods and color all remaining vertices independently with equal probabilities. This cuts both stars and yields $2b+2(xd_i+yd_j-xy)\le D$. If the optimal-cut flow gives the edge positive mass, flipping gives $d_i\ge2y$ and $d_j\ge2x$. Otherwise each endpoint needs enough other neighbors to absorb its flow, so both degrees are at least $x+y$. Combining these cases with $d_i\ge x$ and $d_j\ge y$ gives $6b+4(x+y)^2\le3D$. This is the sharper pair bound in [PeakPivot](PeakPivot.lean).
+
+[StarReset](StarReset.lean) improves the adjacent bound again. Choose an optimal cut with loss on edges touching the neighbors of a vertex of weight $x$ at least $bd$. Recolor the neighbors uniformly with one fair coin and the vertex oppositely. The expected new loss on those edges is half the boundary of the closed neighborhood. Combining this with the root cut gives $b+2(x+2b)d\le D$. For an edge with positive flow and $x\ge y$, apply this at the lighter endpoint to get $b+4x(y+2b)\le D$. The incident edge cut gives $2b+6xy\le D$. Splitting at $x=0.2082$ excludes $x+y\ge 0.3361$. The incident cut alone handles zero flow.
+
+The [nonabelian search](../Erdos23Search/NonabelianCayleySprint.py) checks ten groups. Run with `--weighted` for three integer weight vectors per maximal connection set and `--quarter` for the stronger cut mixture test. These finite checks are external to Lean.
+
+The global cut minimum is essential. A [replay on the Clebsch graph](../Erdos23Search/clebsch_local_cuts.py) enumerates all 32,768 cuts up to complement. Forty cuts lose 12 edges each and any single flip makes them worse. The translations of one such cut give the same average monochromatic degree at every vertex. Yet five cuts lose only eight edges each. Local tests alone can therefore suggest a false violation.
+
+The real-weight formulation now has a Lean proof of equivalence with the original problem. The round-trip includes an explicit order bound for converting a strict weighted violation into an ordinary finite graph. Under the published density theorem, the smallest weighted obstruction has strictly positive weights and its own density lies strictly between $0.2486$ and $0.3197$. Every two-edge path on its support extends to an induced pentagon. One distribution over its optimal cuts balances all vertices simultaneously. [Round-trip equivalence](WeightedTransfer.lean) · [Quantitative rounding](RoundWitness.lean) · [Simultaneous restrictions](WeightedObstruction.lean)
+
+The conjectured bound holds for every finite graph that maps to a triangle-free graph on at most 17 vertices. The exact census checked 197,398 published maximal representatives. For one graph a fixed distribution on cuts cannot meet the required bound, and the Lean proof chooses the distribution according to four comparisons of vertex weights. The catalogue classification and uniform cut tables are external to Lean. The density-tail theorem is an explicit argument of the formal transfer. Beyond the census, an independent-set distribution containing each vertex with probability at least $2397/6394$ also suffices, irrespective of support size. [Census, sources and replay](../Erdos23Search/WeightedCoreCensus.md) · [Exceptional template](ExceptionalSeventeen.lean) · [Independent-set condition](IndependentCover.lean)
+
+## The six-vertex test
+
+The objective $B$ below counts ordered monochromatic edges divided by $N^2$. Its target is $2/25=0.08$. Two cuts on a triangle-free six-vertex sample give 20,064 columns using 38 underlying graph types. The relaxation identifies their uncoloured marginal with that of 107 seven-vertex types. Complementing either cut and exchanging the cuts are valid symmetries. The all-orders programme includes balance equations for independent cuts drawn from a balancing distribution on a weighted template at an extremum. The finite 25-vertex calibration drops the weighted stationarity and degree constraints. Both use independent vertex sampling with replacement.
+
+Two rational tables have the same six-vertex uncoloured distribution as uniform sampling on the Clebsch graph, density $5/16$, and $B=81/1000$. This exceeds the target and lies below the published global bound $4/47$ in ordered units. The graph itself has ordered optimum $1/16$. Each table describes local statistics that the selected equations admit. A genuine optimum on that graph cannot have those statistics. [Paired-cut framework](https://erdosproblems.ai/wiki/research/triangle_free_bipartization/proof_sketch) · [Source of the Clebsch benchmark](https://github.com/xccElephant/erdos23-barriers-order9/tree/6e12898eeea97079f3f3e623fe452ca569458d61)
+
+| Table | Exact arithmetic result | Lean replay |
+|---|---|---|
+| 55 positive columns | Passes the selected balance, degree, single-cell switching and three-root adjacency-cut comparisons. A four-root star gives a negative quadratic form for the independent-cut pattern matrix. | The independence square is nonnegative for every genuine mixture. The integer evaluation of the recorded table is negative. |
+| 89 positive columns with the cuts identical | Passes all 512 four-root pattern balance equations, 512 degree inequalities and all 141,312 three-root profile switches up to cut complementation and root relabelling. Every cut-pair pattern matrix on these six slots is diagonal and nonnegative. All 164 tested disjoint-block inequalities pass. | Lean checks the graph and colour masks, positive weights, density and loss in the encoded table, and a strictly improving four-root switch. The broad constraint sweep is replayed with exact Python integers and fractions. |
+
+For the second table choose four pairwise nonadjacent roots whose colours relative to the first are $0,1,1,0$. Assign each endpoint to one of 32 cells according to its old colour relative to the first root and its four adjacency bits. Flipping the cells in mask `2326399113` gives an ordered gain of $-1436049112026614478916377/991610940614373088165888000$, including the probability of the root condition. Lean also proves the graph-level sign rule for any set of flipped vertices in a globally optimal cut (`switch_nonnegative`). Thus the four-root comparison separates this table from every globally optimal cut. A subsequent 25-round search for more four-root comparisons on the fixed diagonal Clebsch marginal still had an upper bound of $0.096130372$, rounded upward. Conditioning a single vertex flip on a five-vertex pattern also rejects the second table. It violates 708 labelled rows. Enforcing all 380 distinct five-root stability rows from the beginning of another 25-round four-root run left the rounded upper bound at $0.096130372$. The unrestricted graph conjecture remains open. [Lean checker](PairedSquare.lean) · [Kernel-checked tables](ClebschSquare.lean) · [Exact constraint replay](../Erdos23Search/ColoredFlags/diagonal_balance.py)
+
+The four-root block test forms the union of two independent neighbourhoods for each of two root pairs. It assigns their overlap to one side or the other, producing disjoint induced bipartite blocks. Randomly orienting their bipartitions and colouring the remainder fairly proves $2D(G)+e(U)+e(W)\le e(G)$, where $D(G)$ counts unordered deletions. The graph-level inequality is `block_bound` in Lean. Adding these 164 sampled rows improved the full-band relaxation's ordered upper bound from $0.14019473$ to $0.12731427$, both rounded upward. The expanded run took 78 seconds and reached 445 MiB maximum resident memory locally. The published bound remains stronger. Adding the published global inequality and sparse-tail padding to the search returned the existing global ordered bound $4/47$. Over $[0.2486,0.25]$ it returned the padding bound $100/1243$. Neither run closes a 25-vertex case at 91–99 edges. [Block rows](../Erdos23Search/ColoredFlags/block_cover.py) · [LP and exact dual bound](../Erdos23Search/ColoredFlags/paired_six.py)
+
+An integer-weight search evaluated all bipartitions of each sampled blow-up template of order at most 17 in the two Xiang catalogues. It checked 3,226 in-band weight vectors, counting across templates. Its largest normalized unordered minimum was $8/225$, on the uniform 15-vertex `AdvSearch_n15` template. The sampling procedure favours large losses. It gives finite coverage of the selected templates and weights. [Search](../Erdos23Search/blowups/weighted_band.py)
+
+The subsequent adversarial tests give a four-root cut that closes the fixed Clebsch marginal exactly. [Proof, counterexample searches and limitations](AdversarialRound.md)
+
+## What would finish the proof
+
+A direct sufficient target is `ExtremalMiddle.CoreBound`. It uses a positive weighted maximal triangle-free graph and has no density theorem as a prerequisite. An alternative sufficient target using the published density tails is `ExtremalMiddle.Remaining`. It asks for a contradiction on a weighted core with an above-target minimum, many distinct tight-cut degree vectors on each independent set, and a pointwise weighted degree bound. The original graph also obeys `MiddleCase` in `LeafBridge.lean`. [Weighted reduction and assumptions](ExtremalMiddle.lean) · [Research notes](AdversarialRound.md#reweighting-a-hypothetical-counterexample) A proof may use every listed consequence of a bad maximal graph, including its common-neighbour and disjoint-block conditions. The numerical point still to reach is an ordered loss of $2/25$ throughout the open band. The 89-entry table is a regression test for any argument confined to the three-root recolourings above. A stronger search can enforce joint consistency of optimal cuts across overlapping samples or separate four-root switches exactly. The matching cut now eliminates every above-target table on the exact Clebsch marginal. The remaining task is to reach the sharp bound across other realizable marginals in the band.
+
+For a disproof, one finite triangle-free graph suffices. A candidate needs a verified lower bound **over every cut** strictly above $N^2/25$. A concrete graph with a certified optimum can be transported to order divisible by five using the blow-up theorem. The two tables here fail genuine optimal-cut tests and cannot supply that graph.
+
+## Replay
+
+The local harness uses Lean 4.33.1, Lake and Mathlib. The `lean4` Codex skill was installed from Cameron Freer’s Lean skills for editing and proof diagnostics. The verifier builds with warnings treated as errors and checks the declared axioms of the bridge, certificate and adversarial results. [Lean skill](https://github.com/cameronfreer/lean4-skills)
+
+Run the Lean check from the maths root with Elan on PATH. The Lake manifest pins the external reduction and Mathlib. On a fresh checkout, download the Mathlib cache from the LeafBridge directory first.
+
+```sh
+(cd TierA/LeafBridge && lake exe cache get)
+python3 -B verify.py erdos23-bridge
+```
+
+Run the following from `TierA/Erdos23Search/ColoredFlags`. The solver proposes coefficients. Python checks the resulting bounds and saved witnesses with integer and rational arithmetic. Lean separately verifies the general certificate summation rule for coupled marginals and the selected witness evaluations. The two witness replays and the Lean-source comparison can run without solving an optimization problem.
+
+```sh
+run_math() {
+    uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with networkx==3.7 --with sympy==1.14.0 python -B "$@"
+}
+run_math clebsch_marginal.py
+run_math diagonal_balance.py
+run_math cut_covariance.py
+run_math four_root.py
+run_math block_cover.py
+run_math vertex_stability.py
+run_math emit_lean.py --check
+run_math paired_six.py
+run_math paired_six.py --block-cover
+run_math diagonal_balance.py --four-root-bound --vertex
+run_math paired_six.py --block-cover --published-bounds
+```
+
+From the same directory, replay the integer-weight search with `run_math ../blowups/weighted_band.py /path/to/erdos23-barriers-order9/data` against Xiang’s pinned checkout. The discovery switches `clebsch_marginal.py --discover` and `diagonal_balance.py --discover` regenerate the two rational tables. Different solver versions can choose different feasible tables. The recorded Lean switches apply to the checked-in tables.
+
+The external flag-algebra control uses a separate Lean 4.27.0 checkout at commit `439d3e64e02ff044a5e8b2b01937f8d7f36c84b6`. Its triangle-free four-cycle case is `lake build LeanFlagAlgebras.Flagmatic.K3freeC4`. A monolithic six-vertex dependency reached a 31 GiB memory footprint locally. For the four-cycle replay, run `python3 prepare_c4_control.py /path/to/disposable/lean-flag-algebras-release` from this directory first. The script omits two unused groups of library lemmas for six vertices or three roots and their six-vertex imports. For the required four-vertex check, it proves that an injective map fixing two roots has just two possible permutations, then tests both against the representative list. Both finite tests run in the kernel. The certificate only uses flags with up to four vertices and two roots. Its generator, certificate data and theorem source are the upstream files. The target built successfully. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for the certificate theorem and its asymptotic induced four-cycle density bound of $3/8$. The local Lean 4.33.1 work contains a checker for the coloured square and switch data. [Flagmatic-to-Lean control](https://github.com/taeyool/lean-flag-algebras-release/tree/439d3e64e02ff044a5e8b2b01937f8d7f36c84b6)
+
+## Recursive prism partitions
+
+The sharp bound now holds for triangle-free graphs admitting a recursive balanced partition with three labels per part. Every internal edge needs different labels and every crossing edge needs equal labels. A quantitative version allows errors in both requirements. The proof uses the published density tails. The construction covers maximal graphs of unbounded triangle-free template order inside the unresolved density band. The smallest example separating recursive partitions from ordered cyclic three-colorings has 11 vertices. [Proof and infinite family](../Erdos23Search/PrismFamily.md) · [Lean theorem](PrismCuts.lean)
+
+Four labels work at every recursive split using three binary cuts. A fractional version permits a different label on either fragment of every vertex. A sufficient remaining target is to find one labeling with ordered density plus twice the failed edge mass at most $8/25$ at each candidate maximizing weighting. An exact 37-vertex example defeats this test away from a maximum. [Reduction and examples](../Erdos23Search/PrismFamily.md#the-remaining-fractional-partition-problem)

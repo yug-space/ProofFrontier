@@ -1,0 +1,149 @@
+{
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "kernel_replay": "replaying FrontierChecked",
+  "targets": {
+    "OMA.S_mo_22532.main": {
+      "proof_file_sha256": "58d496c66496be73f510aa1ef15c89e15582f8cc1d09b145593ff45e1affd03e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_111562.main": {
+      "proof_file_sha256": "6d6829709025800b92d702f89986f3a0132c865f47400526d782c045483b93e5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_139793.main": {
+      "proof_file_sha256": "63ce00cd9d99f4327cb424047d93b45146181d0f43dbb92a16c5344f37ebd2bf",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_194961.main": {
+      "proof_file_sha256": "3d2137d5eb51c5c9c884aca3a81d1f394827214797102ad2bd69f7e431f390ff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_224341.main": {
+      "proof_file_sha256": "b9a5eccd36167b4511dcdc70cf52e562eb5fdbd074e2dea68120207c2ce81dc6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_242487.main": {
+      "proof_file_sha256": "447dabed6576240f373d7d6fbe942c5ed377f965db6d73c54e17baea2b9d91c0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_250339.main": {
+      "proof_file_sha256": "f1f9427383f73a8afd9155a9d3a5c039dcc4daeb60382c5c6d758cb3399bce23",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_254572.main": {
+      "proof_file_sha256": "9617735ad5a35bac96fc7b18b0641ed3d7701771407b6a3037a9b980d327fdd2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_262054.main": {
+      "proof_file_sha256": "158aeeca6eb28608575d5ad44dabd5e1295cc467e090bf0379ec67d6cda1ae75",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_263535.main": {
+      "proof_file_sha256": "af2125ff7c289cdafd6307552923af2e2c3d2a752276eb0c45dc3b451f722546",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_266008.main": {
+      "proof_file_sha256": "0db798a12cec3710076655d82d6aabbfee801c1618b8ea7d5e19cbedcf2125ad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_275343.main": {
+      "proof_file_sha256": "62d2d0ff7a558b6dce9750994c49d112505ddd5f2c8b0ea1cd449b04e1481be7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_316613.main": {
+      "proof_file_sha256": "effcc03694fe87c02dde90ce87c8bbfc454fce6dd9f14e0344ac253d46b28537",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_320464.main": {
+      "proof_file_sha256": "db4798ccfef42b3071456156f54f5274102297d7d71e07c86c9311f97a520406",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_321862.main": {
+      "proof_file_sha256": "c19fc54790410692c62489f5708d8839650e3cf700d2c205960b8c54c3b883ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_322767.main": {
+      "proof_file_sha256": "9508a5dedd2ad0806fe08eb84c4c2f2837105a1f79c4aeb4c2516c22711a01e6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_336955.main": {
+      "proof_file_sha256": "f1d071eeb9c3d3a33e6c0a24603b00d775047acd275c149f4fe513cef9acc6a8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "OMA.S_mo_337619.main": {
+      "proof_file_sha256": "20bda128a316a035af6fa55977b9f3205dceb315b20edc349df67591b2af87ae",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

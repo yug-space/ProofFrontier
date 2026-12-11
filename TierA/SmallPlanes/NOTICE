@@ -1,0 +1,16 @@
+Left to Solve
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+The Bruck–Ryser proof adapts the Open Math Agents project's Lean proof,
+revision e77c1b1e0c1924528d9d8c9e46e9364a36d2918d (vick33).
+https://github.com/lefttosolve2/open-math-agents/blob/e77c1b1e0c1924528d9d8c9e46e9364a36d2918d/proofs/Erdos723.erdos_723.variants.bruck_ryser.lean
+
+The arithmetic classification prime_power_or_exception is by avivorly.
+https://github.com/lefttosolve2/open-math-agents/blob/db6b545e55c87123a38800707fa0f499fc8e6157/reductions/Erdos723.erdos_723.variants.leq_11.R1.lean
+
+These files are distributed under Apache-2.0. This adaptation imports
+Mathlib directly, declares the Bruck–Ryser conclusion explicitly, and
+combines it with the order-six exclusion and prime-power classification.
+
+Earlier Bruck–Ryser formalizations in the file history are credited to
+Dugongue, yooeonwoo, and BulletproofXXII.

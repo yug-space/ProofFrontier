@@ -1,0 +1,361 @@
+name = "erdos23_band"
+defaultTargets = ["AdversarialMiddle", "RegularParameters", "ClebschSquare", "ChallengerCayley", "DefenderBarrier",
+  "DefenderExtension", "ChallengerPentagonWeights", "BinaryCosets", "ChallengerTrace", "DefenderCoarea",
+  "StarReset", "PeakPivot", "PeakAtoms", "MatchedReduction", "IndependentSimplexCertificate", "IndependentPairMinimax", "CutInterpolation", "IndependentPairTransfer", "PairHelly", "PentagonAlternationBarrier", "PentagonFractionalCover", "PentagonForest", "PentagonConflict", "NeighborhoodRepair", "TwoTerminalCuts", "TwoTerminalBarrier", "EndpointMinimizerBarrier", "PentagonCycleCoupling", "PentagonPairCoupling", "PentagonPackingDensity", "PentagonTransport", "PentagonPacking", "TransversalSharpen", "CubelikeHull", "CubelikeCharacterBarrier", "TransversalMass", "OddTransversal", "TripartiteProfiles", "SmallPentagonMap", "SmallPentagonLift", "SmallPentagonGraph", "SmallPentagonTransversal", "IndividualPair", "PairSurplusBarrier", "PairSurplusCuts", "ThreeColorCuts", "ThreeColorBarrier", "SeparatorLift", "SeparatorSixBlowup", "SeparatorProfiles", "PentagonBias", "SeparatorFour", "PentagonTransversal", "PrismFreeMass", "PrismImbalance", "PrismMinimal", "PrismGap", "EdgePivot", "MycielskiFive", "PetersenAtomicCuts", "TwoSplitPrism",
+  "FractionalPrism", "CyclePeakMass", "PrismSeparation", "PrismExtension", "OrderedPrism", "PrismCuts", "MooreObstruction", "MinimalExpansion", "WeightedObstruction", "IndependentCover", "ExceptionalSeventeen", "CounterDeletion", "ExtremalMiddle", "TransitiveWeights", "DefenderRecursive", "CounterExceptionFaces"]
+
+[[require]]
+name = "erdos23_reduction"
+git = "https://github.com/adsor27/erdos23-lean4-reduction"
+rev = "d203c576504f82e591b5cc19bc5def794064761e"
+
+[[lean_lib]]
+name = "Blowup"
+
+[[lean_lib]]
+name = "LeafBridge"
+
+[[lean_lib]]
+name = "PairedSquare"
+
+[[lean_lib]]
+name = "ClebschSquare"
+
+[[lean_lib]]
+name = "DensityTransfer"
+
+[[lean_lib]]
+name = "MatchingCut"
+
+[[lean_lib]]
+name = "DefenderClebsch"
+
+[[lean_lib]]
+name = "ChallengerCayley"
+
+[[lean_lib]]
+name = "AdversarialMiddle"
+
+[[lean_lib]]
+name = "RegularParameters"
+
+[[lean_lib]]
+name = "ChallengerHom"
+
+[[lean_lib]]
+name = "DefenderBarrier"
+
+[[lean_lib]]
+name = "BinaryWalsh"
+
+[[lean_lib]]
+name = "BinaryHyperplane"
+
+[[lean_lib]]
+name = "BinaryCuts"
+
+[[lean_lib]]
+name = "BinaryFibres"
+
+[[lean_lib]]
+name = "BinaryCosets"
+
+[[lean_lib]]
+name = "DefenderExtension"
+
+[[lean_lib]]
+name = "ChallengerPentagonWeights"
+
+[[lean_lib]]
+name = "ChallengerTrace"
+
+[[lean_lib]]
+name = "DefenderCoarea"
+
+[[lean_lib]]
+name = "IndependentFace"
+
+[[lean_lib]]
+name = "WeightedExtremum"
+
+[[lean_lib]]
+name = "IndependentRank"
+
+[[lean_lib]]
+name = "TransitiveWeights"
+
+[[lean_lib]]
+name = "CounterRamseyCover"
+
+[[lean_lib]]
+name = "DefenderRecursive"
+
+[[lean_lib]]
+name = "ExtremalMiddle"
+
+[[lean_lib]]
+name = "PositiveSupport"
+
+[[lean_lib]]
+name = "SupportCore"
+
+[[lean_lib]]
+name = "CounterExceptionFaces"
+
+[[lean_lib]]
+name = "PeakDegree"
+
+[[lean_lib]]
+name = "SaturatedPeak"
+
+[[lean_lib]]
+name = "MinimalDegree"
+
+[[lean_lib]]
+name = "IndependentDeletion"
+
+[[lean_lib]]
+name = "StationaryCuts"
+
+[[lean_lib]]
+name = "HomDefect"
+
+[[lean_lib]]
+name = "WeightedNeighborhood"
+
+[[lean_lib]]
+name = "WeightApproximation"
+
+[[lean_lib]]
+name = "WeightedTransfer"
+
+[[lean_lib]]
+name = "RoundWitness"
+
+[[lean_lib]]
+name = "IntegralBlowup"
+
+[[lean_lib]]
+name = "DominatingPair"
+
+[[lean_lib]]
+name = "CounterDeletion"
+
+[[lean_lib]]
+name = "DensityEndpoint"
+
+[[lean_lib]]
+name = "ApproxRamsey"
+
+[[lean_lib]]
+name = "WeightedObstruction"
+
+[[lean_lib]]
+name = "WeightedCover"
+
+[[lean_lib]]
+name = "ComparisonCover"
+
+[[lean_lib]]
+name = "ExceptionalSeventeen"
+
+[[lean_lib]]
+name = "IndependentCover"
+
+[[lean_lib]]
+name = "MooreObstruction"
+
+[[lean_lib]]
+name = "MinimalExpansion"
+
+[[lean_lib]]
+name = "PrismCuts"
+
+[[lean_lib]]
+name = "OrderedPrism"
+
+[[lean_lib]]
+name = "CyclePeakMass"
+
+[[lean_lib]]
+name = "PrismSeparation"
+
+[[lean_lib]]
+name = "PrismExtension"
+
+[[lean_lib]]
+name = "RealTwins"
+
+[[lean_lib]]
+name = "FractionalPrism"
+
+[[lean_lib]]
+name = "PrismRounding"
+
+[[lean_lib]]
+name = "PrismGrid"
+
+[[lean_lib]]
+name = "PrismGap"
+
+[[lean_lib]]
+name = "EdgePivot"
+
+[[lean_lib]]
+name = "MycielskiFive"
+
+[[lean_lib]]
+name = "PetersenAtomicCuts"
+
+[[lean_lib]]
+name = "TwoSplitPrism"
+
+[[lean_lib]]
+name = "PrismMinimal"
+
+[[lean_lib]]
+name = "PrismImbalance"
+
+[[lean_lib]]
+name = "SeparatorFour"
+
+[[lean_lib]]
+name = "PentagonTransversal"
+
+[[lean_lib]]
+name = "PrismFreeMass"
+
+[[lean_lib]]
+name = "SeparatorProfiles"
+
+[[lean_lib]]
+name = "PentagonBias"
+
+[[lean_lib]]
+name = "SeparatorFiveTypes"
+
+[[lean_lib]]
+name = "SeparatorFiveTemplates"
+
+[[lean_lib]]
+name = "SeparatorLift"
+
+[[lean_lib]]
+name = "SeparatorSixData"
+
+[[lean_lib]]
+name = "SeparatorSixSpectral"
+
+[[lean_lib]]
+name = "SeparatorSixBlowup"
+
+[[lean_lib]]
+name = "TripartiteProfiles"
+
+[[lean_lib]]
+name = "ThreeColorCuts"
+
+[[lean_lib]]
+name = "ThreeColorBarrier"
+
+[[lean_lib]]
+name = "OddTransversal"
+
+[[lean_lib]]
+name = "TransversalMass"
+
+[[lean_lib]]
+name = "TransversalSharpen"
+
+[[lean_lib]]
+name = "CubelikeHull"
+
+[[lean_lib]]
+name = "CubelikeCharacterBarrier"
+
+[[lean_lib]]
+name = "SmallPentagonTransversal"
+
+[[lean_lib]]
+name = "IndividualPair"
+
+[[lean_lib]]
+name = "PairSurplusBarrier"
+
+[[lean_lib]]
+name = "PairSurplusCuts"
+
+[[lean_lib]]
+name = "NeighborhoodRepair"
+
+[[lean_lib]]
+name = "PentagonPacking"
+
+[[lean_lib]]
+name = "PentagonPackingDensity"
+
+[[lean_lib]]
+name = "PentagonTransport"
+
+[[lean_lib]]
+name = "PentagonConflict"
+
+[[lean_lib]]
+name = "SmallPentagonGraph"
+
+[[lean_lib]]
+name = "PentagonPairCoupling"
+
+[[lean_lib]]
+name = "PentagonForest"
+
+[[lean_lib]]
+name = "SmallPentagonLift"
+
+[[lean_lib]]
+name = "PentagonFractionalCover"
+
+[[lean_lib]]
+name = "PentagonCycleCoupling"
+
+[[lean_lib]]
+name = "SmallPentagonMap"
+
+[[lean_lib]]
+name = "PentagonAlternationBarrier"
+
+[[lean_lib]]
+name = "IndependentPairMinimax"
+
+[[lean_lib]]
+name = "CutInterpolation"
+
+[[lean_lib]]
+name = "IndependentPairTransfer"
+
+[[lean_lib]]
+name = "TwoTerminalCuts"
+
+[[lean_lib]]
+name = "TwoTerminalBarrier"
+
+[[lean_lib]]
+name = "PairHelly"
+
+[[lean_lib]]
+name = "EndpointMinimizerBarrier"
+
+[[lean_lib]]
+name = "MatchedReduction"
+
+[[lean_lib]]
+name = "IndependentSimplexCertificate"
+
+[[lean_lib]]
+name = "PeakAtoms"
+
+[[lean_lib]]
+name = "PeakPivot"
+
+[[lean_lib]]
+name = "StarReset"
