@@ -28,8 +28,8 @@ opening an issue.
 
 ProofFrontier modifications and additions
 -----------------------------------------
-Proofs.lean combines 28 declarations and their definitions from
+The Proofs directory contains 28 declarations and their definitions from
 https://github.com/lefttosolve2/open-math-agents with proof bodies
 developed in this project. Source links, question authors, and available
-formalization credits appear above each section. Layout, helper names,
-some annotations and tactics have been adjusted for a single Lean module.
+formalization credits appear in each proof file. Layout, helper names,
+some annotations and tactics have been adjusted for standalone Lean modules.

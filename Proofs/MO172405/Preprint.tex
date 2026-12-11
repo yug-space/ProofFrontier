@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=218mm,top=22mm,bottom=19mm,left=18mm,right=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={A triple product},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}MO 172405 \enspace / \enspace Preprint}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries A triple product\par}
+{\small\color{blue}ProofFrontier \enspace $\cdot$ \enspace 12 December 2026}\par
+\medskip
+For a subset $A$ of a group, $A\subseteq AA^{-1}A$. Indeed, $x=xx^{-1}x$ for each $x\in A$.
+
+\vfill
+{\small\color{ink}\rule{\linewidth}{0.4pt}\par
+\textbf{Formal scope.} This note proves the
+\href{https://lefttosolve.com/p/mo-172405}{catalogue statement} associated with
+\href{https://mathoverflow.net/questions/172405}{H. Khas's question}.
+The original question may have wider scope.\par
+\textbf{Lean 4.33.1}\quad
+\href{https://github.com/yug-space/ProofFrontier/blob/main/Proofs/MO172405/Proof.lean}{\texttt{OMA.S\_mo\_172405.main}}\par}
+\end{document}

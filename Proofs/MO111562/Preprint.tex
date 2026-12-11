@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=218mm,top=22mm,bottom=19mm,left=18mm,right=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={A fixed error radius and varying Fisher information},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}MO 111562 \enspace / \enspace Preprint}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries A fixed error radius and varying Fisher information\par}
+{\small\color{blue}ProofFrontier \enspace $\cdot$ \enspace 12 December 2026}\par
+\medskip
+Let $-1/4<\theta<1/4$. The supremum of $|\theta|$ over this interval subject to $|\theta|\le2$ is $1/4$. The supremum follows by taking positive parameters arbitrarily close to the endpoint. For each $1/4<a<1$ put masses
+\[
+ p_{-1}(\theta)=\frac{a-\theta}{2},\qquad
+ p_0(\theta)=1-a,\qquad p_1(\theta)=\frac{a+\theta}{2}
+\]
+on $-1,0,1$. They are positive and differentiable, sum to one and have mean $\theta$. All three outcomes lie within distance two of the parameter. At zero,
+\[
+ \sum_i\frac{p_i'(0)^2}{p_i(0)}=\frac{1/4}{a/2}+\frac{1/4}{a/2}=\frac1a.
+\]
+Thus the reciprocal information ranges over the whole interval $(1/4,1)$ under the same constraints.
+
+\vfill
+{\small\color{ink}\rule{\linewidth}{0.4pt}\par
+\textbf{Formal scope.} This note proves the
+\href{https://lefttosolve.com/p/mo-111562}{catalogue statement} associated with
+\href{https://mathoverflow.net/questions/111562}{dima's question}.
+The original question may have wider scope.\par
+\textbf{Lean 4.33.1}\quad
+\href{https://github.com/yug-space/ProofFrontier/blob/main/Proofs/MO111562/Proof.lean}{\texttt{OMA.S\_mo\_111562.main}}\par}
+\end{document}

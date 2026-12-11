@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=218mm,top=22mm,bottom=19mm,left=18mm,right=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={An inverse-positive matrix},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}MO 141970 \enspace / \enspace Preprint}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries An inverse-positive matrix\par}
+{\small\color{blue}ProofFrontier \enspace $\cdot$ \enspace 12 December 2026}\par
+\medskip
+Let $A$ be a real symmetric square matrix with nonpositive off-diagonal entries and column sums one. Its row sums are also one. If $Ax\ge0$ and $x_k$ is a smallest coordinate, then
+\[
+ 0\le (Ax)_k=x_k+\sum_{j\ne k}A_{kj}(x_j-x_k)\le x_k.
+\]
+Thus $x\ge0$. For $Ax=0$ apply the argument also to $-x$ to obtain $x=0$. This proves invertibility. Applying the implication to the solutions of $Ax=e_i$ proves that the inverse is entrywise nonnegative. In dimension zero the conclusion holds directly.
+
+\vfill
+{\small\color{ink}\rule{\linewidth}{0.4pt}\par
+\textbf{Formal scope.} This note proves the
+\href{https://lefttosolve.com/p/mo-141970}{catalogue statement} associated with
+\href{https://mathoverflow.net/questions/141970}{Binzhou Xia's question}.
+The original question may have wider scope.\par
+\textbf{Lean 4.33.1}\quad
+\href{https://github.com/yug-space/ProofFrontier/blob/main/Proofs/MO141970/Proof.lean}{\texttt{OMA.S\_mo\_141970.main}}\par}
+\end{document}

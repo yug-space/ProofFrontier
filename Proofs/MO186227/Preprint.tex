@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=218mm,top=22mm,bottom=19mm,left=18mm,right=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Balanced words},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}MO 186227 \enspace / \enspace Preprint}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Balanced words\par}
+{\small\color{blue}ProofFrontier \enspace $\cdot$ \enspace 12 December 2026}\par
+\medskip
+Let $p>0$ be even and let $f_1,\dots,f_p$ be bits with sum $p/2$. Define
+\[
+ G(f)=\sum_{1\le i<j\le p}
+ \left|\frac{f_i+\cdots+f_j}{j-i+1}-\frac12\right|.
+\]
+Exactly the two alternating words minimize $G$. Indeed, on an interval of length $s$ with $t$ ones the cost is $|2t-s|/(2s)$. If $s$ is even the lower bound is zero. If $s$ is odd the lower bound is $1/(2s)$. Alternation attains every bound at once. A minimizing word must therefore attain every individual bound. In particular each pair of neighbors contains exactly one 1, forcing alternation from the first bit onward.
+
+\vfill
+{\small\color{ink}\rule{\linewidth}{0.4pt}\par
+\textbf{Formal scope.} This note proves the
+\href{https://lefttosolve.com/p/mo-186227}{catalogue statement} associated with
+\href{https://mathoverflow.net/questions/186227}{Bob Spaghetti's question}.
+The original question may have wider scope.\par
+\textbf{Lean 4.33.1}\quad
+\href{https://github.com/yug-space/ProofFrontier/blob/main/Proofs/MO186227/Proof.lean}{\texttt{OMA.S\_mo\_186227.main}}\par}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=165mm,paperheight=218mm,top=22mm,bottom=19mm,left=18mm,right=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{blue}{HTML}{086A73}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Smooth functions invisible to finite samples},pdfauthor={ProofFrontier}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\color{ink}ProofFrontier}}
+\fancyhead[R]{\textsf{\small\color{ink}MO 254572 \enspace / \enspace Preprint}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Smooth functions invisible to finite samples\par}
+{\small\color{blue}ProofFrontier \enspace $\cdot$ \enspace 12 December 2026}\par
+\medskip
+Let $S\subset\R^n$ be finite, $z\notin S$, and fix a function $H$, a real bound $B$ and a derivative order $m$. Choose a smooth bump supported away from $S$ with value one at $z$. Multiply it by $H(z)+|B|+1$. The result vanishes near every sample, together with its derivatives through order $m$, yet $|f(z)-H(z)|>B$.
+
+\vfill
+{\small\color{ink}\rule{\linewidth}{0.4pt}\par
+\textbf{Formal scope.} This note proves the
+\href{https://lefttosolve.com/p/mo-254572}{catalogue statement} associated with
+\href{https://mathoverflow.net/questions/254572}{Moonwalker's question}.
+The original question may have wider scope.\par
+\textbf{Lean 4.33.1}\quad
+\href{https://github.com/yug-space/ProofFrontier/blob/main/Proofs/MO254572/Proof.lean}{\texttt{OMA.S\_mo\_254572.main}}\par}
+\end{document}
