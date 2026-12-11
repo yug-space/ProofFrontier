@@ -28,8 +28,8 @@ opening an issue.
 
 ProofFrontier modifications and additions
 -----------------------------------------
-The Proofs directory contains 28 declarations and their definitions from
+The earlier collection at commit 6109b03 contained 28 declarations and definitions from
 https://github.com/lefttosolve2/open-math-agents with proof bodies
 developed in this project. Source links, question authors, and available
-formalization credits appear in each proof file. Layout, helper names,
+formalization credits appear in each archived proof file. Layout, helper names,
 some annotations and tactics have been adjusted for standalone Lean modules.
