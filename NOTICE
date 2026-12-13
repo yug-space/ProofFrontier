@@ -33,3 +33,23 @@ https://github.com/lefttosolve2/open-math-agents with proof bodies
 developed in this project. Source links, question authors, and available
 formalization credits appear in each archived proof file. Layout, helper names,
 some annotations and tactics have been adjusted for standalone Lean modules.
+
+Aligned regular polygons
+------------------------
+Eddie Lin Rui posed OEIS A399145 and A399147 on 20 August 2026.
+https://oeis.org/A399145
+https://oeis.org/A399147
+
+The Lean definitions in Polygons/ResultSources.lean and theorem statements
+in Preprints/A399145/Proof.lean and Preprints/A399147/Proof.lean derive from
+the following Left to Solve contributions, licensed under Apache 2.0.
+
+A399145, @rleshner
+https://github.com/lefttosolve2/open-math-agents/blob/36d5e1615e0f65ad759585cc57a90b6744edb443/statements/oeis-a399145.lean
+
+A399147, @olenzma
+https://github.com/lefttosolve2/open-math-agents/blob/dbbeffa9f34d9e697380090ad7341a9114b028d0/statements/oeis-a399147.lean
+
+This project combined the source definitions in one module, supplied both
+proofs, and added the supporting modules and AI-assisted manuscripts.
+The original question authors and related work are credited in each paper.

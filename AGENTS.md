@@ -21,6 +21,10 @@ Work toward proving or disproving the original unrestricted conjecture. Only pub
 - Record the reviewer or venue, date, reviewed version and a stable reference in the preprint and repository index. Check that the accepted argument matches the published version and that substantive objections have been resolved.
 - A successful build, an AI review, a preprint upload, a catalogue label or silence after submission cannot establish acceptance. If evidence is missing, disputed or pending, keep the work unpublished here.
 
+## Authorized preprints
+
+The repository owner specifically authorized the two complete, Lean-checked manuscripts A399145 and A399147 for public review under `Preprints/<ID>/`, with shared code in `Polygons`. Replay these modules as `Preprints.<ID>.Proof`. This exception covers only these two preprints. Keep both out of `Proofs.lean` and the accepted count until independent acceptance is documented.
+
 ## Publish only qualifying results
 
 Keep working notes and candidates outside the public repository. Once all checks pass, add `Proofs/<ID>/Proof.lean`, `Preprint.tex` and `Preprint.pdf` in the same folder, import the module in `Proofs.lean` and update the README. Credit the original problem, formalization and solution authors accurately.

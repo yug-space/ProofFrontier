@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{xcolor,tikz,fancyhdr,booktabs}
+\usepackage{hyperref}
+\definecolor{Ink}{HTML}{132E45}
+\definecolor{Sea}{HTML}{007471}
+\definecolor{Ochre}{HTML}{A7630B}
+\definecolor{Frame}{HTML}{8299AB}
+\definecolor{Dot}{HTML}{B4314F}
+\definecolor{Grey}{HTML}{486071}
+\definecolor{Accent}{HTML}{006963}
+\hypersetup{colorlinks=true,urlcolor=Accent,linkcolor=Accent,citecolor=Accent,
+pdftitle={Proper crossings of regular polygons with a common vertex},pdfsubject={OEIS A399145, regular polygons and proper crossings},
+pdfauthor={ProofFrontier}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Accent}\bfseries A399145\hspace{8pt}\color{Grey}\mdseries Vertex alignment}
+\fancyhead[R]{\sffamily\footnotesize\color{Grey}Discrete geometry}
+\fancyfoot[L]{\sffamily\footnotesize\color{Grey}Research preprint\enspace $\cdot$\enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Accent}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Frame}\leaders\hrule height\headrulewidth\hfill}}
+\newcommand{\head}[1]{\par\vspace{5pt}{\noindent\sffamily\bfseries\color{Ink}\fontsize{17pt}{21pt}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}\noindent{\sffamily\bfseries\color{Accent}#1}\quad}
+\newcommand{\topic}[1]{\noindent{\sffamily\bfseries\color{Accent}#1}\quad}
+\newcommand{\tit}[1]{{\sffamily\bfseries\color{Ink}\fontsize{24.5pt}{28pt}\selectfont #1\par}}
+\newcommand{\linebreakrule}{\par\vspace{2pt}\noindent{\color{Frame}\rule{\linewidth}{.35pt}}\par}
+\newcommand{\om}{\omega}
+\newcommand{\vp}{\varphi}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.05}
+\raggedbottom
+\begin{document}
+\color{black}
+
+\tit{Proper crossings of regular polygons\\with a common vertex}
+\vspace{4pt}
+
+Fix a point on a circle. For every integer $d\geq 3$, draw the regular $d$-gon $P_d$ with that point as a vertex, using the same circumcircle throughout. Count a crossing only when it lies in the relative interiors of both sides. In particular, the fixed vertex and any other shared vertices contribute nothing.
+
+\sub{Theorem A399145}
+No point belongs to open sides of three polygons of distinct orders. For all $n\geq3$, the number $a(n)$ of \emph{distinct} proper crossings among $P_3,\ldots,P_n$ is
+\[
+  \boxed{\displaystyle a(n)=2\!\!\sum_{3\leq m<k\leq n}\!\!\bigl(m-\gcd(m,k)\bigr).}
+\]
+This proves both assertions posed by Eddie Lin Rui in \href{https://oeis.org/A399145}{OEIS A399145}. The empty sum gives $a(3)=0$.
+
+\begin{center}\begin{minipage}{.465\linewidth}\centering
+\begin{tikzpicture}[x=2.60cm,y=2.60cm,line join=round,line cap=round]
+\draw[Frame,line width=.55pt] (0,0) circle[radius=1];
+\draw[Ink,line width=.9pt] (1.0000000,0.0000000)--(-0.5000000,0.8660254)--(-0.5000000,-0.8660254)--cycle;
+\draw[Sea,line width=.9pt] (1.0000000,0.0000000)--(0.0000000,1.0000000)--(-1.0000000,0.0000000)--(-0.0000000,-1.0000000)--cycle;
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2679492,-0.7320508) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2679492,0.7320508) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,0.5000000) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,-0.5000000) circle[radius=1.800pt];
+\filldraw[fill=white,draw=Ink,line width=.8pt] (1,0) circle[radius=2.5pt];
+\end{tikzpicture}
+\par\vspace{3pt}\small $\boldsymbol{n=4}$\quad 4 proper crossings
+\end{minipage}\hfill\begin{minipage}{.465\linewidth}\centering
+\begin{tikzpicture}[x=2.60cm,y=2.60cm,line join=round,line cap=round]
+\draw[Frame,line width=.55pt] (0,0) circle[radius=1];
+\draw[Ink,line width=.9pt] (1.0000000,0.0000000)--(-0.5000000,0.8660254)--(-0.5000000,-0.8660254)--cycle;
+\draw[Sea,line width=.9pt] (1.0000000,0.0000000)--(0.0000000,1.0000000)--(-1.0000000,0.0000000)--(-0.0000000,-1.0000000)--cycle;
+\draw[Ochre,line width=.9pt] (1.0000000,0.0000000)--(0.3090170,0.9510565)--(-0.8090170,0.5877853)--(-0.8090170,-0.5877853)--(0.3090170,-0.9510565)--cycle;
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2679492,-0.7320508) circle[radius=1.075pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2679492,0.7320508) circle[radius=1.075pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,0.5000000) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,-0.5000000) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.3029033,-0.7522316) circle[radius=1.075pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.3029033,0.7522316) circle[radius=1.075pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,0.6881910) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.5000000,-0.6881910) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (0.1127232,-0.8872768) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (0.1127232,0.8872768) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2212317,0.7787683) circle[radius=1.760pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.8090170,0.1909830) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.8090170,-0.1909830) circle[radius=1.800pt];
+\filldraw[fill=Dot,draw=white,line width=0.370pt] (-0.2212317,-0.7787683) circle[radius=1.760pt];
+\draw[Grey,line width=.38pt,densely dashed] (-0.2640281,0.7543502) circle[radius=0.070272];
+\draw[Grey,line width=.42pt,densely dotted] (0,0)--(-0.2408131,0.6880232);
+\begin{scope}
+\clip (0,0) circle[radius=.325];
+\fill[white] (0,0) circle[radius=.325];
+\draw[Ink,line width=.85pt] (5.8459546,-3.4887651)--(-1.0913374,0.5164823)--(-1.0913374,-7.4940126)--cycle;
+\draw[Sea,line width=.85pt] (5.8459546,-3.4887651)--(1.2210932,1.1360962)--(-3.4037681,-3.4887651)--(1.2210932,-8.1136265)--cycle;
+\draw[Ochre,line width=.85pt] (5.8459546,-3.4887651)--(2.6502540,0.9097394)--(-2.5204982,-0.7703398)--(-2.5204982,-6.2071904)--(2.6502540,-7.8872697)--cycle;
+\filldraw[fill=Dot,draw=white,line width=.44pt] (-0.0181346,-0.1031316) circle[radius=1.80pt];
+\filldraw[fill=Dot,draw=white,line width=.44pt] (-0.1797925,-0.0097984) circle[radius=1.80pt];
+\filldraw[fill=Dot,draw=white,line width=.44pt] (0.1979271,0.1129301) circle[radius=1.80pt];
+\end{scope}
+\draw[Grey,line width=.55pt] (0,0) circle[radius=.325];
+\filldraw[fill=white,draw=Ink,line width=.8pt] (1,0) circle[radius=2.5pt];
+\end{tikzpicture}
+\par\vspace{3pt}\small $\boldsymbol{n=5}$\quad 14 proper crossings
+\end{minipage}\end{center}
+{\small\color{Grey}
+\textbf{Figure 1.} Red dots mark the intersections counted by the theorem. The open circle marks the common vertex. Adding the pentagon contributes $2(3-1)+2(4-1)=10$ new points. The inset enlarges three nearby crossings.}
+
+\linebreakrule
+\topic{Why counting pairs is insufficient}
+For two polygons, a vertex of the smaller one contributes two crossings unless it is shared. Summing these contributions could count the same point several times. The main issue is to prove that such a coincidence is impossible at \emph{every} order.
+
+Our proof uses power maps on roots of unity to constrain a hypothetical triple. Its three angles would be so small that a certain six-term relation would contradict Fourier inversion on a group of prime order. The argument requires no order cutoff or classification of configurations.
+\newpage
+
+\head{The geometry and algebra of a crossing}
+
+Rescale to the complex unit circle. Let $P$ belong to open sides of three distinct orders $m<k<\ell$, all at least $3$. Denote the orders also by $d_1,d_2,d_3$ in increasing order and put $N=\lcm(m,k,\ell)$. A side of the $d_i$-gon has endpoints
+\[
+ A_i=u_i e^{-\unit t_i},\qquad B_i=u_i e^{\unit t_i},\qquad
+ t_i=\pi/d_i,\quad |u_i|=1.
+\]
+Thus $u_i$ points from the centre towards its midpoint. Its line has the two equivalent equations
+\begin{equation}\label{line}
+  P+A_i B_i\conj P=A_i+B_i,\qquad \re(P/u_i)=\cos t_i .
+\end{equation}
+The first follows by substitution at the endpoints and real affine interpolation. Dividing it by $u_i$ gives the second. The distance of the line from the origin is $\cos t_i>0$.
+
+\sub{Strict alternation}
+Two lines cannot coincide, since a line cuts the circle in a unique chord and the widths $2t_i$ are distinct. They meet at $P$ in the open disk and are therefore nonparallel, so $u_i^2\ne u_j^2$ for $i\ne j$. They cannot also have an endpoint in common. Each line separates the endpoints of the other chord. Equivalently, the endpoints alternate on the circle. Conversely, alternating endpoints give an open crossing, since the segment joining them crosses the other line inside the disk.
+
+Write $P=|P|e^{\unit\theta}$. Choose $\vp_i$ with $u_i=e^{\unit\vp_i}$ and $|\vp_i-\theta|\leq\pi$. As $0<|P|<1$, equation \eqref{line} gives
+\begin{equation}\label{angles}
+  \cos(\vp_i-\theta)=\frac{\cos t_i}{|P|}>\cos t_i,
+  \qquad |\vp_i-\theta|<t_i .
+\end{equation}
+In particular the direction of $P$ lies strictly inside all three short arcs.
+
+\sub{Simultaneous powers}
+If every endpoint is an $M$th root of unity, any two equations \eqref{line} determine $P,\conj P$ by a nonsingular linear system over $\mathbb Q(\zeta_M)$, where $\zeta_M=e^{2\pi\unit/M}$. For $\gcd(r,M)=1$ the substitution $\zeta_M\mapsto\zeta_M^r$ is an automorphism. It commutes with conjugation, which inverts $\zeta_M$. Thus the three lines through the powered endpoints meet at $Q$, the image of $P$. We do \emph{not} assume $Q$ lies in the disk.
+
+For completeness, let $f$ be the monic minimal polynomial of a primitive $M$th root $\zeta$ and write $X^M-1=fg$ in $\mathbb Z[X]$ by Gauss's lemma. For a prime $q\nmid M$, if $f(\zeta^q)\ne0$ then $g(\zeta^q)=0$, so $f\mid g(X^q)$. Modulo $q$ this makes $\bar f\mid\bar g^q$, contradicting squarefreeness of $X^M-1$ there. Thus $\zeta^q$ is conjugate to $\zeta$. The corresponding substitution is onto since $q$ is invertible modulo $M$. Composing these substitutions proves the assertion for all positive $r$ coprime to $M$.
+\newpage
+
+\head{A power that fixes two polygons}
+
+Rotate the fixed vertex to $1$. The vertices of order $d$ are the $d$th roots of unity. The three orders are incomparable under divisibility. Indeed, if $d\mid d'$ then every vertex of the $d$-gon is a vertex of the $d'$-gon. None can lie on an open arc between consecutive $d'$-vertices, contradicting strict alternation.
+
+\sub{Lemma}
+Suppose a prime $q$ divides two of $N/m,N/k,N/\ell$. Assume $q$ is odd or $4\mid N$ when $q=2$. Then the remaining order $d$ must be $3$.
+
+\begin{proof}
+Put $D=N/q$. Exactly two orders divide $D$, since $N$ is the least common multiple. If $q\mid D$ take $j=1$. Otherwise choose $1\leq j<q$ with $jD\equiv1\pmod q$. In this second case $q$ is odd. Then $r=1+jD$ is coprime to $N$, since it is coprime to $D$ and is $1$ or $2$ modulo $q$ in the respective cases.
+
+The power $r$ fixes the vertices of the two orders dividing $D$. Their lines determine $P$, so the transformed line for the remaining order $d$ still contains $P$. Its endpoints are two distinct vertices of the $d$-gon. The line cuts the disk along their chord, and $|P|<1$ places $P$ strictly between them.
+
+The line containing the original side supports the $d$-gon. Only its endpoints maximize projection onto its outward normal, because they are the two closest vertices in angle to that normal. The strict convex combination just obtained attains this maximum at $P$. Both transformed endpoints must therefore be the two original endpoints, in some order.
+
+Their quotient is a primitive $d$th root, so $r\equiv\pm1\pmod d$. The plus sign would give $d\mid jD$, impossible since $d$ contains the full power of $q$ in $N$ and $q\nmid j$. Hence the endpoints are exchanged. For even $d$, the odd multiplier $r$ preserves parity of indices modulo $d$, whereas adjacent indices have opposite parity. Thus $d$ is odd. Since $q$ divides $d$, the prime $q$ is also odd. Since $q\mid r+1$, our choice of $r$ implies $q=3$ and $q\nmid D$. Finally $d\mid 2+jD$ and $d\mid qD$ give $d\mid 2q$. This forces $d=3$.
+\end{proof}
+
+\sub{Excluding the smallest orders}
+If $m=3$, neither $k$ nor $\ell$ is divisible by $3$. Put $g=\gcd(k,\ell)$, $u=k/g$ and $v=\ell/g$. Both exceed one by incomparability, and $\gcd(u,v)=1$. Since $k\mid \ell(N/\ell)$, cancellation gives $u\mid N/\ell$. An odd prime dividing $u$ would differ from $3$ and divide both $N/3$ and $N/\ell$, contradicting the lemma with remaining order $k$. Hence $u$ is even. Likewise $v$ is even, a contradiction.
+
+If $m=4$, neither larger order is divisible by $4$, making both larger orders' quotients even. If $m=5$, both quotients are divisible by $5$. Each case contradicts the lemma. We conclude that $m\geq6$ and that no odd prime divides two of the three quotients.
+\newpage
+
+\head{Eliminating a factor of four}
+
+Assume $4\mid N$. The exponent $1+N/2$ is coprime to $N$. It fixes each vertex of order $d$ with $N/d$ even. When $N/d$ is odd, $d$ is even and a vertex with index $j$ is multiplied by $(-1)^j$. Thus exactly one endpoint of such a side changes sign. At least one side changes, since some $N/d$ is odd. Let $Q$ be the transformed intersection.
+
+\sub{One changed side}
+The two fixed lines imply $Q=P$. Write $A$ for the fixed endpoint of the remaining side and $A'$ for the other. The two equations \eqref{line} for $A,A'$ and $A,-A'$ now add to $2P=2A$. This contradicts $|P|<1$.
+
+\sub{Two or more changed sides}
+Write $A,B$ for two fixed endpoints on changed sides, and $A',B'$ for their respective partners. Adding the original and transformed line equations for the first side gives
+\[
+ P+Q+AA'(\conj P-\conj Q)=2A.
+\]
+Subtracting the analogous equation for the second gives
+\begin{equation}\label{flip}
+ (AA'-BB')(\conj P-\conj Q)=2(A-B)\ne0.
+\end{equation}
+Conjugate \eqref{flip} and use $\conj X=X^{-1}$ for each endpoint $X$. Multiplying by $-AA'BB'$ gives $(AA'-BB')(P-Q)=2A'B'(A-B)$. Comparing with \eqref{flip} yields
+\begin{equation}\label{flip2}
+ P-Q=A'B'(\conj P-\conj Q).
+\end{equation}
+If all three sides change, applying \eqref{flip2} also to the first and third identifies two endpoints of different chords, which strict alternation excludes.
+
+If just two sides change, write $E,F$ for the endpoints of the unchanged side. Its two equations give $P-Q=-EF(\conj P-\conj Q)$, so $A'B'=-EF$. Relabel the unchanged side as side $3$. By \eqref{angles}, arguments of $A',B'$ differ from $\theta$ by less than $2t_1,2t_2$ respectively. Since $EF=u_3^2$, the quotient $A'B'/(EF)$ has an argument of absolute value strictly below $2(t_1+t_2+t_3)\leq\pi$, as all orders are at least six. It cannot be $-1$. This proves $4\nmid N$.
+
+\sub{Three distinct odd primes}
+The shortest open arc spans $N/\ell$ steps of the regular $N$-gon and contains two distinct interior grid points by strict alternation, one from each other side. Thus every $N/d_i\geq3$. Since $4\nmid N$, choose odd primes $a,b,c$ dividing $N/m,N/k,N/\ell$ respectively. They are distinct by the preceding lemma. As $a\mid N$ divides neither $N/k$ nor $N/\ell$, it divides $k$ and $\ell$. Similarly $bc\mid m$, $ac\mid k$, $ab\mid\ell$. The sorted primes are at least $3,5,7$, so some prime $p\geq7$ divides $N$ and
+\begin{equation}\label{bound}
+ \frac1m+\frac1k+\frac1\ell\leq\frac1{bc}+\frac1{ac}+\frac1{ab}
+  \leq\frac1{35}+\frac1{21}+\frac1{15}=\frac17 .
+\end{equation}
+\newpage
+
+\head{Six roots of unity in a short arc}
+
+For each cyclic permutation $(i,j,h)$ of $(1,2,3)$ define
+\[
+ z_{i,\pm}=(u_j/u_h)e^{\pm\unit t_i}.
+\]
+Write $z_s$ for the six terms, keeping the six indices distinct even if values coincide. Each $u_i$ is a $2N$th root because $u_i^2=A_iB_i$, and $e^{\unit t_i}$ is also a $2N$th root. The six terms satisfy
+\begin{equation}\label{six}
+  \prod_s z_s=1,\qquad \sum_s z_s=\sum_s z_s^{-1}.
+\end{equation}
+The product telescopes. For the sum subtract the right side from the left. Using \eqref{line}, the difference is
+\[
+ \sum_{\rm cyc}\left(\frac{u_j}{u_h}-\frac{u_h}{u_j}\right)
+       \left(\frac{P}{u_i}+\conj P u_i\right)=0 .
+\]
+The coefficient of $P$ vanishes after multiplication by $u_1u_2u_3$, since the terms become $u_j^2-u_h^2$. For $\conj P$, division by $u_1u_2u_3$ gives $u_h^{-2}-u_j^{-2}$.
+
+\sub{Separation}
+No two distinct indices give $z_s z_{s'}=1$. With the same first index the product is $u_j^2/u_h^2\ne1$. For two different first indices take them in cyclic order $i,j$. If $z_{i,\epsilon}z_{j,\delta}=1$ for signs $\epsilon,\delta$, then $u_j e^{\delta\unit t_j}=u_i e^{-\epsilon\unit t_i}$. This would be a shared endpoint.
+
+By \eqref{angles} and \eqref{bound} every $z_s$ has an argument of absolute value strictly below $t_1+t_2+t_3\leq\pi/7$. In particular
+\begin{equation}\label{sector}
+   \re z_s>\tfrac12,\qquad |\im z_s|<\tfrac12 .
+\end{equation}
+No ratio of two terms is a primitive seventh root of unity, since its argument can be chosen strictly between $-2\pi/7$ and $2\pi/7$.
+
+\sub{A Fourier calculation}
+Fix the prime $p\geq7$ above. Write $2N=pD$ and $\om=e^{2\pi\unit/p}$. Define $r_s\in\FF_p$ by $z_s^D=\om^{r_s}$. The product in \eqref{six} gives $\sum_s r_s=0$. Some $r_s\ne0$. Indeed at least one $N/d_i$ is prime to $p$ by minimality of $N$, so $(z_{i,+}/z_{i,-})^D=e^{2\pi\unit D/d_i}\ne1$.
+
+Define $C_a=\sum_{r_s=a}z_s-\sum_{r_s=-a}z_s^{-1}$. Applying the power $1+jD$ to \eqref{six} gives $\sum_a C_a\om^{ja}=0$ whenever $\gcd(1+jD,2N)=1$. There is at most one exception $j_0$ modulo $p$, since $1+jD$ is coprime to $D$ and can vanish modulo $p$ at most once. Take that nonzero $j_0$, or any nonzero $j_0$ if there is none. Multiply the sum by $\om^{-jb}$ and sum over $j$. Orthogonality, $\sum_j\om^{j(a-b)}=p\mathbf1_{a=b}$, now gives
+\begin{equation}\label{twisted}
+   C_b=K\eta^b,\qquad K=C_0,\quad\eta=\om^{-j_0}.
+\end{equation}
+In particular $\eta$ is primitive. We must allow the exceptional frequency in this calculation.
+\newpage
+
+\head{Neither Fourier case can occur}
+
+There are six terms. Their residues have sum zero, some residue is nonzero, and no two different indices give inverse terms. Together with the product identity and the short arc bound, these facts exclude both possibilities for $K$ in \eqref{twisted}.
+
+\sub{Case 1. All coefficients vanish}
+Take a nonzero residue $a$ that occurs, and write $s,t$ for the multiplicities of $a,-a$. We have
+\[
+   \sum_{r_i=a} z_i=\sum_{r_i=-a}z_i^{-1}.
+\]
+By \eqref{sector} the left real part is greater than $s/2$ and the right real part is at most $t$. Thus $t>0$, and interchanging the roles gives $s<2t$ and $t<2s$. A multiplicity of one forces $(s,t)=(1,1)$, giving two inverse terms. The indices are distinct since $a\ne-a$. Hence $s,t\geq2$.
+
+Any other pair of opposite nonzero residues would also consume at least four terms. All remaining terms therefore have residue zero. Since $\sum_i r_i=0$, we have $(s-t)a=0$ in $\FF_p$. As $p\geq7$ and $|s-t|<7$, we have $s=t$. Only two possibilities remain.
+
+\topic{Two terms in each class.}
+The remaining two units $u,v$ at residue zero satisfy $u+v=u^{-1}+v^{-1}$. Multiplying by $uv$ gives $(u+v)(uv-1)=0$. Their sum has positive real part, forcing $uv=1$, which is impossible.
+
+\topic{Three terms in each class.}
+Compare the triple of terms in class $a$ with the triple of inverses from class $-a$. They have equal sums and, by \eqref{six}, equal products. For three unit numbers $x,y,z$ one has
+\[
+  xy+yz+zx=xyz\,\conj{x+y+z}.
+\]
+Thus the triples also have equal sums of pairwise products. They are the roots with multiplicities of the same monic cubic. This again gives an inverse pair across distinct indices.
+
+\sub{Case 2. No coefficient vanishes}
+Let $n_a$ be the number of terms at $a$ plus the number at $-a$, so $n_0$ counts the zero class twice. Since $K\ne0$, all $n_a\geq1$. Their sum is $12<2p$, so some $n_a=1$. This residue is nonzero. Choosing the sign of $a$ appropriately, we obtain a single term $z_i=C_a=K\eta^a$. Hence $|K|=1$.
+
+If $n_0=2$ then $K=z_j-z_j^{-1}$ for one unit at residue zero, giving $|K|=2|\im z_j|<1$. Hence $n_0\geq4$. Now $12\geq4+(p-1)$ forces $p=7$. There must be a second opposite pair with $n_b=1$ and $b\ne\pm a$. Otherwise $\sum n_c\geq4+2+2(p-3)=2p>12$. Choose its sign to give $z_j=K\eta^b$. Then $z_i/z_j=\eta^{a-b}$ is a primitive seventh root, contradicting the short arc bound.
+
+Both cases lead to contradictions. This excludes a common open crossing for all triples of distinct orders in the vertex alignment.
+\newpage
+
+\head{From pairs of sides to distinct points}
+
+Consider the polygons with common vertex $1$. Fix $3\leq m<k$. An $m$-vertex that is not a $k$-vertex belongs to precisely one open short arc between consecutive $k$-vertices. Both its neighbors on the $m$-gon lie strictly outside the corresponding closed arc. Indeed the circular distance to either neighbor is $1/m$ turns, greater than the arc length $1/k$. Each incident $m$-side therefore crosses that $k$-side in its relative interior by strict alternation.
+
+Conversely, at a proper crossing of one $m$-side and one $k$-side, exactly one endpoint of the $m$-side is in the open short arc of the $k$-side. This recovers uniquely the vertex and the choice of incident side. The pair therefore contributes precisely $2(m-c(m,k))$ crossings, where $c(m,k)$ counts the shared vertices.
+
+Measure angles in turns. A point with angle $x$ is a common vertex exactly when $mx$ and $kx$ are integers. By Bézout's identity this is equivalent to $\gcd(m,k)x$ being an integer. Therefore $c(m,k)=\gcd(m,k)$.
+
+A point of an open side belongs to no other side of the same polygon, by the strict supporting-line inequality at all other vertices. Two sides of different orders meet at most once, and the no-triple result excludes coincidences between different pairs of orders. The crossing set is thus finite, and summing counts each point once. We obtain, for every $n\geq3$,
+\[
+  a(n)=2\!\!\sum_{3\leq m<k\leq n}\!\!\bigl(m-\gcd(m,k)\bigr) .
+  \qquad\qedsymbol
+\]
+
+\linebreakrule
+\topic{Formal verification}
+The \href{https://github.com/yug-space/ProofFrontier/blob/main/Preprints/A399145/Proof.lean}{Lean theorem} \code{OMA.S\_oeis\_a399145.main} proves the no-triple assertion on open segments in $\mathbb C$ and the exact natural cardinality of the full crossing set. The definitions and proposition agree with the \href{https://github.com/lefttosolve2/open-math-agents/blob/36d5e1615e0f65ad759585cc57a90b6744edb443/statements/oeis-a399145.lean}{original Lean statement} by \texttt{@rleshner}. The proof uses Lean 4.33.1 and Mathlib revision \texttt{0df444a360ea}. A clean build and kernel replay passed. The only axioms reported for the theorem are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+As a separate arithmetic check, all 998 entries of the \href{https://oeis.org/A399145/b399145.txt}{OEIS table} for $3\leq n\leq1000$ agree with the formula, including $a(1000)=329\,382\,622$. No table entry is used in the proof.
+
+\sub{Sources and scope}
+{\small Eddie Lin Rui proposed the two assertions in \href{https://oeis.org/A399145}{A399145} on 20 August 2026. The \href{https://lefttosolve.com/p/oeis-a399145}{Left to Solve entry} listed no complete solution in the check of 13 December 2026.
+
+B. Poonen and M. Rubinstein, \href{https://math.mit.edu/~poonen/papers/ngon.pdf}{\emph{The number of intersection points made by the diagonals of a regular polygon}}, SIAM J. Discrete Math. \textbf{11} (1998), 133--156, develop the connection to roots of unity. \href{https://github.com/the-omega-institute/trureturing/issues/10177\#issuecomment-5845260370}{\mbox{AlyciaBHZ} (26 September 2026)} applied their classification to the related midpoint problem A399147. The argument here does not invoke their classification.
+
+This AI-assisted manuscript is provided for review. No independent acceptance or priority claim is asserted.}
+\end{document}
