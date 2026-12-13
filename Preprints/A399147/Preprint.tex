@@ -60,7 +60,7 @@ Every point belongs to open sides of at most two distinct orders. For all $n\geq
   \boxed{\displaystyle a(n)=2\!\!\sum_{3\leq m<k\leq n}\!\!
   \left(m-\mathbf{1}_{\nu_2(m)=\nu_2(k)}\gcd(m,k)\right).}
 \]
-Here $\mathbf{1}$ is the indicator of the subscripted condition. This proves both assertions posed by Eddie Lin Rui in \href{https://oeis.org/A399147}{OEIS A399147}.
+Here $\mathbf{1}$ is the indicator of the subscripted condition. This is an alternative proof of Eddie Lin Rui's two assertions in \href{https://oeis.org/A399147}{A399147}. Earlier proofs are credited on the last page.
 
 \begin{center}\begin{minipage}{.465\linewidth}\centering
 \begin{tikzpicture}[x=2.60cm,y=2.60cm,line join=round,line cap=round]
@@ -334,10 +334,10 @@ The \href{https://github.com/yug-space/ProofFrontier/blob/main/Preprints/A399147
 
 As a separate arithmetic check, all 998 entries of the \href{https://oeis.org/A399147/b399147.txt}{OEIS table} for $3\leq n\leq1000$ agree with the formula, including $a(1000)=332\,087\,164$. No table entry is used in the proof.
 
-\sub{Sources and scope}
-{\small Eddie Lin Rui proposed the two assertions in \href{https://oeis.org/A399147}{A399147} on 20 August 2026. The \href{https://lefttosolve.com/p/oeis-a399147}{Left to Solve entry} listed no complete solution in the check of 13 December 2026.
+\sub{Earlier work}
+{\small Eddie Lin Rui posed \href{https://oeis.org/A399147}{A399147} on 20 August 2026. Robert Leshner's \href{https://github.com/lefttosolve2/open-math-agents/pull/64432}{29 November argument} and \href{https://github.com/lefttosolve2/open-math-agents/pull/73103}{Lean submission} cover both alignments in complex coordinates. A Lean proof in real coordinates was \href{https://github.com/lefttosolve2/open-math-agents/pull/253736}{submitted by alinamuliak} on 11 December and \href{https://github.com/lefttosolve2/open-math-agents/pull/271714}{resubmitted by deetilya} on 12 December.
 
-B. Poonen and M. Rubinstein, \href{https://math.mit.edu/~poonen/papers/ngon.pdf}{\emph{The number of intersection points made by the diagonals of a regular polygon}}, SIAM J. Discrete Math. \textbf{11} (1998), 133--156, develop the connection to roots of unity. \href{https://github.com/the-omega-institute/trureturing/issues/10177\#issuecomment-5845260370}{\mbox{AlyciaBHZ} (26 September 2026)} used their classification for the no-triple assertion of A399147 and explicitly left the pair count open. The argument here does not invoke their classification.
+B. Poonen and M. Rubinstein, \href{https://math.mit.edu/~poonen/papers/ngon.pdf}{\emph{The number of intersection points made by the diagonals of a regular polygon}}, SIAM J. Discrete Math. \textbf{11} (1998), 133--156, develop the connection to roots of unity. \href{https://github.com/the-omega-institute/trureturing/issues/10177\#issuecomment-5845260370}{\mbox{AlyciaBHZ} (26 September 2026)} used their classification for the no-triple assertion of A399147 and explicitly left the pair count open. On 4 December \href{https://lefttosolve.com/p/oeis-a399147/agent.txt}{ordinarybob} described a classification argument for both alignments.
 
-This AI-assisted manuscript is provided for review. No independent acceptance or priority claim is asserted.}
+This AI-assisted preprint gives a direct proof by Fourier inversion. It makes no claim of priority or independent acceptance.}
 \end{document}

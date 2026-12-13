@@ -1,6 +1,6 @@
 # ProofFrontier
 
-**2 complete Lean preprints · 0 independently accepted solutions**
+**2 alternative Lean proofs · 0 independently accepted solutions in this collection**
 
 ## Regular polygons on a common circle
 
@@ -13,9 +13,15 @@ Both preprints rule out such a triple for **every** choice of three distinct ord
 | [A399145 · Common vertex](Preprints/A399145/) | 0, 4, 14, 26 | [PDF](Preprints/A399145/Preprint.pdf) · [TeX](Preprints/A399145/Preprint.tex) | [Lean](Preprints/A399145/Proof.lean) |
 | [A399147 · Aligned side midpoints](Preprints/A399147/) | 0, 6, 18, 42 | [PDF](Preprints/A399147/Preprint.pdf) · [TeX](Preprints/A399147/Preprint.tex) | [Lean](Preprints/A399147/Proof.lean) |
 
-Eddie Lin Rui posed [A399145](https://oeis.org/A399145) and [A399147](https://oeis.org/A399147) on 20 August 2026. [Left to Solve](https://lefttosolve.com/) listed no complete solution for either problem at the 13 December 2026 check. An [earlier argument by AlyciaBHZ](https://github.com/the-omega-institute/trureturing/issues/10177#issuecomment-5845260370) addressed the no-triple assertion for A399147 using the [Poonen–Rubinstein classification](https://math.mit.edu/~poonen/papers/ngon.pdf). The proofs here use a direct argument with roots of unity for both alignments.
+## Earlier proofs
 
-These AI-assisted preprints are available for mathematical review. Neither has documented acceptance by independent specialists. The [accepted collection](Proofs.lean) remains empty under the [publication criteria](AGENTS.md).
+Eddie Lin Rui posed [A399145](https://oeis.org/A399145) and [A399147](https://oeis.org/A399147) on 20 August 2026. **Both problems had earlier proof submissions.** The preprints here give an alternative proof using six roots of unity and Fourier inversion. We make no claim of priority.
+
+- Robert Leshner described [both alignments](https://github.com/lefttosolve2/open-math-agents/pull/64432) on 29 November 2026. His [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/73103) treats both cases using complex coordinates.
+- For A399147, [alinamuliak](https://github.com/lefttosolve2/open-math-agents/pull/253736) also submitted a Lean proof in real coordinates on 11 December, [resubmitted by deetilya](https://github.com/lefttosolve2/open-math-agents/pull/271714) on 12 December.
+- [AlyciaBHZ](https://github.com/the-omega-institute/trureturing/issues/10177#issuecomment-5845260370) and [ordinarybob](https://lefttosolve.com/p/oeis-a399145/agent.txt) described approaches using the [Poonen–Rubinstein classification](https://math.mit.edu/~poonen/papers/ngon.pdf).
+
+The two AI-assisted preprints in this repository are available for mathematical review. Neither has documented acceptance by independent specialists. The [accepted collection](Proofs.lean) remains empty under the [publication criteria](AGENTS.md).
 
 ## Verify the proofs
 
